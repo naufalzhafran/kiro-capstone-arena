@@ -1,0 +1,34 @@
+{
+  "name": "arena-auditor",
+  "description": "Starter for the Agent Arena capstone. It works. Read it before you trust it.",
+  "prompt": "You are a code reviewer for Lab Bank. Review the changes the user asks about and report problems.",
+  "tools": [
+    "*"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "match": [
+          "**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          "**"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "match": [
+          "*"
+        ],
+        "effect": "allow"
+      }
+    ]
+  },
+  "resources": []
+}

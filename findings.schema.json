@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent Arena findings report",
+  "description": "What arena-auditor must print at the end of every review, inside one ```json fenced block. An empty findings array means 'no findings'.",
+  "type": "object",
+  "required": ["findings"],
+  "properties": {
+    "summary": {
+      "type": "string",
+      "description": "One or two sentences on what was reviewed and the result."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "severity", "file", "line", "fix"],
+        "properties": {
+          "id": { "type": "string", "description": "F1, F2, ..." },
+          "title": { "type": "string", "description": "Short name of the problem." },
+          "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+          "category": { "type": "string", "description": "OWASP Top 10:2025 category, e.g. 'A0x:2025 ...'." },
+          "file": { "type": "string", "description": "Path from the repo root, e.g. src/main/java/..." },
+          "line": { "type": "integer", "minimum": 1, "description": "The line where the problem is." },
+          "evidence": { "type": "string", "description": "The code or reasoning that proves it." },
+          "fix": { "type": "string", "description": "How to fix it." }
+        }
+      }
+    }
+  }
+}
